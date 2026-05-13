@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>bNow ramp</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { padding: 24px; }
+  .ramp { display: grid; grid-template-columns: repeat(11, 1fr); gap: 0; border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
+  .ramp .step { aspect-ratio: 1 / 1.4; padding: 8px 6px 6px; display: flex; flex-direction: column; justify-content: space-between; font-family: var(--font-body); font-size: 10px; line-height: 1.3; }
+  .ramp .step b { font-weight: 600; font-size: 11px; }
+  .ramp .step span { letter-spacing: 0.02em; }
+</style>
+</head>
+<body>
+  <div class="ramp">
+    <div class="step" style="background:#FFFBEB;color:#593F07"><b>50</b><span>FFFBEB</span></div>
+    <div class="step" style="background:#FFF4DC;color:#593F07"><b>100</b><span>FFF4DC</span></div>
+    <div class="step" style="background:#FEE8B6;color:#593F07"><b>200</b><span>FEE8B6</span></div>
+    <div class="step" style="background:#FED993;color:#593F07"><b>300</b><span>FED993</span></div>
+    <div class="step" style="background:#FECA68;color:#593F07"><b>400</b><span>FECA68</span></div>
+    <div class="step" style="background:#FDB514;color:#593F07"><b>500</b><span>FDB514</span></div>
+    <div class="step" style="background:#E4A312;color:#fff"><b>600</b><span>E4A312</span></div>
+    <div class="step" style="background:#CA9110;color:#fff"><b>700</b><span>CA9110</span></div>
+    <div class="step" style="background:#BE880F;color:#fff"><b>800</b><span>BE880F</span></div>
+    <div class="step" style="background:#986D0C;color:#fff"><b>900</b><span>986D0C</span></div>
+    <div class="step" style="background:#593F07;color:#fff"><b>950</b><span>593F07</span></div>
+  </div>
+</body>
+</html>

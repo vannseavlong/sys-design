@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shadows</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { padding: 32px 28px; background: var(--gray-50); font-family: var(--font-body); }
+  .row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+  .item { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .card { width: 100px; height: 84px; background: #fff; border-radius: 12px; }
+  .label { font-size: 11px; font-weight: 600; color: var(--fg-default); }
+  .value { font-size: 10px; color: var(--fg-dim); text-align: center; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="item"><div class="card" style="box-shadow: var(--shadow-xs)"></div><div class="label">xs</div><div class="value">subtle hairline</div></div>
+    <div class="item"><div class="card" style="box-shadow: var(--shadow-sm)"></div><div class="label">sm</div><div class="value">menus, popovers</div></div>
+    <div class="item"><div class="card" style="box-shadow: var(--shadow-md)"></div><div class="label">md</div><div class="value">tooltip / dropdown</div></div>
+    <div class="item"><div class="card" style="box-shadow: var(--shadow-lg)"></div><div class="label">lg <em style="font-style:normal;color:var(--suntel-500)">★</em></div><div class="value">canonical card</div></div>
+    <div class="item"><div class="card" style="box-shadow: var(--shadow-2xl)"></div><div class="label">2xl</div><div class="value">modal lift</div></div>
+  </div>
+</body>
+</html>

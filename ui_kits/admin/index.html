@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Suntel — Admin dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../colors_and_type.css">
+<style>
+  body { background: var(--gray-50); color: var(--gray-900); }
+
+  /* === LAYOUT === */
+  .app { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
+
+  .sidebar {
+    background: #fff;
+    border-right: 1px solid var(--outline-soft);
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: sticky; top: 0; height: 100vh;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    padding: 4px 10px 18px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--outline-soft);
+  }
+  .brand-mark {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: #1A1A1A;
+    display: grid; place-items: center;
+    color: #fff; font-family: var(--font-display); font-weight: 900; font-size: 14px;
+    letter-spacing: -0.04em;
+    position: relative;
+  }
+  .brand-mark::after {
+    content: ''; position: absolute; right: -3px; bottom: -3px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--suntel-500);
+    border: 2px solid #fff;
+  }
+  .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 16px; letter-spacing: -0.01em; }
+  .brand-name small { display: block; font-family: var(--font-body); font-weight: 500; font-size: 11px; color: var(--gray-500); margin-top: 2px; }
+
+  .nav-group { padding: 14px 8px 6px; font-size: 11px; font-weight: 600; color: var(--gray-500); letter-spacing: 0.06em; text-transform: uppercase; }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 14px; font-weight: 500;
+    color: var(--gray-700);
+    cursor: pointer;
+    transition: background var(--dur-fast), color var(--dur-fast);
+  }
+  .nav-item:hover { background: var(--gray-100); color: var(--gray-900); }
+  .nav-item.active { background: var(--suntel-50); color: var(--suntel-700); font-weight: 600; }
+  .nav-item.active img { filter: brightness(0) saturate(100%) invert(28%) sepia(75%) saturate(2900%) hue-rotate(345deg) brightness(85%) contrast(105%); }
+  .nav-item img { width: 18px; height: 18px; flex-shrink: 0; }
+  .nav-item .count { margin-left: auto; font-size: 11px; padding: 1px 7px; background: var(--gray-100); border-radius: 9999px; color: var(--gray-700); font-weight: 600; }
+  .nav-item.active .count { background: var(--suntel-500); color: #fff; }
+
+  .sidebar-footer { margin-top: auto; padding: 12px 8px; border-top: 1px solid var(--outline-soft); }
+  .me { display: flex; align-items: center; gap: 10px; padding: 6px 4px; }
+  .me .avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--suntel-500); color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 13px; flex-shrink: 0; overflow: hidden; }
+  .me .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .me .who { line-height: 1.2; flex: 1; min-width: 0; }
+  .me .who b { display: block; font-size: 13px; font-weight: 600; color: var(--gray-900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .me .who span { font-size: 12px; color: var(--gray-500); }
+  .me .more { width: 18px; height: 18px; color: var(--gray-400); }
+
+  /* === MAIN === */
+  .main { display: flex; flex-direction: column; min-width: 0; }
+  .topbar {
+    height: 64px;
+    background: #fff;
+    border-bottom: 1px solid var(--outline-soft);
+    display: flex; align-items: center; gap: 16px;
+    padding: 0 28px;
+    position: sticky; top: 0; z-index: 10;
+  }
+  .crumbs { font-size: 13px; color: var(--gray-500); display: flex; align-items: center; gap: 6px; }
+  .crumbs b { color: var(--gray-900); font-weight: 600; }
+  .crumbs .sep { color: var(--gray-300); }
+
+  .search {
+    margin-left: auto;
+    position: relative; display: flex; align-items: center;
+  }
+  .search input { height: 38px; padding: 0 12px 0 36px; width: 280px; border: 1px solid var(--outline-bold); border-radius: 8px; background: #fff; font: 500 13px var(--font-body); color: var(--gray-900); }
+  .search input::placeholder { color: var(--gray-400); font-weight: 400; }
+  .search input:focus { outline: none; border-color: var(--suntel-500); box-shadow: var(--shadow-focus-suntel); }
+  .search img { position: absolute; left: 12px; width: 16px; height: 16px; color: var(--gray-500); pointer-events: none; }
+  .search kbd { position: absolute; right: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--gray-500); background: var(--gray-100); border: 1px solid var(--outline-soft); border-radius: 4px; padding: 1px 6px; }
+
+  .icon-btn { width: 38px; height: 38px; border-radius: 8px; border: 1px solid var(--outline-soft); background: #fff; color: var(--gray-600); display: grid; place-items: center; cursor: pointer; transition: background var(--dur-fast), color var(--dur-fast); position: relative; }
+  .icon-btn:hover { background: var(--gray-100); color: var(--gray-900); }
+  .icon-btn img { width: 18px; height: 18px; }
+  .icon-btn .pip { position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; background: var(--suntel-500); border-radius: 50%; border: 2px solid #fff; }
+
+  /* === CONTENT === */
+  .content { padding: 28px 32px 64px; max-width: 1320px; }
+  .page-head { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 28px; }
+  .page-head h1 { font-family: var(--font-display); font-weight: 700; font-size: 32px; letter-spacing: -0.01em; line-height: 1.15; }
+  .page-head p { font-size: 14px; color: var(--gray-500); margin-top: 4px; }
+  .page-head .actions { margin-left: auto; display: flex; gap: 8px; }
+
+  .btn { display: inline-flex; align-items: center; gap: 8px; font: 600 14px var(--font-body); padding: 10px 16px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; transition: background var(--dur-fast), border-color var(--dur-fast); }
+  .btn img { width: 16px; height: 16px; filter: invert(1); }
+  .btn-primary { background: var(--suntel-500); color: #fff; }
+  .btn-primary:hover { background: var(--suntel-600); }
+  .btn-secondary { background: #fff; color: var(--gray-900); border-color: var(--outline-bold); }
+  .btn-secondary img { filter: none; opacity: 0.7; }
+  .btn-secondary:hover { background: var(--gray-50); border-color: var(--gray-900); }
+  .btn-bnow { background: var(--bnow-500); color: #1A1A1A; }
+  .btn-bnow img { filter: none; }
+  .btn-bnow:hover { background: var(--bnow-600); color: #fff; }
+  .btn-bnow:hover img { filter: invert(1); }
+
+  /* KPI cards */
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+  .kpi {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    padding: 20px 22px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .kpi .label { font-size: 13px; color: var(--gray-500); font-weight: 500; display: flex; align-items: center; gap: 6px; }
+  .kpi .label img { width: 14px; height: 14px; opacity: 0.6; }
+  .kpi .num { font-family: var(--font-display); font-weight: 700; font-size: 36px; line-height: 1; letter-spacing: -0.02em; color: var(--gray-900); }
+  .kpi .delta { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; }
+  .kpi .delta.up { color: var(--success-700); }
+  .kpi .delta.down { color: var(--error-700); }
+  .kpi .delta .trend { font-size: 12px; padding: 2px 6px; border-radius: 9999px; }
+  .kpi .delta.up .trend { background: var(--success-50); }
+  .kpi .delta.down .trend { background: var(--error-50); }
+  .kpi .spark { height: 36px; }
+
+  /* Two-column row */
+  .row2 { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; margin-bottom: 16px; }
+
+  .card { background: #fff; border: 1px solid rgba(0,0,0,0.06); border-radius: 12px; box-shadow: var(--shadow-lg); }
+  .card-head { padding: 18px 22px 10px; display: flex; align-items: center; gap: 12px; }
+  .card-head h3 { font-family: var(--font-display); font-weight: 600; font-size: 16px; }
+  .card-head .actions { margin-left: auto; display: flex; gap: 8px; }
+  .card-head .seg { display: flex; background: var(--gray-100); padding: 3px; border-radius: 8px; }
+  .card-head .seg button { background: transparent; border: 0; padding: 4px 10px; border-radius: 6px; font: 500 12px var(--font-body); color: var(--gray-600); cursor: pointer; }
+  .card-head .seg button.on { background: #fff; color: var(--gray-900); box-shadow: var(--shadow-xs); font-weight: 600; }
+
+  /* Chart */
+  .chart-body { padding: 8px 22px 22px; }
+  .chart-svg { width: 100%; height: 220px; display: block; }
+  .legend { display: flex; gap: 18px; padding: 0 22px 18px; font-size: 12px; color: var(--gray-600); }
+  .legend .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; vertical-align: middle; }
+
+  /* People list */
+  .people { padding: 4px 0 6px; }
+  .person { display: flex; align-items: center; gap: 12px; padding: 10px 22px; }
+  .person:hover { background: var(--gray-50); }
+  .person .avatar { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 600; font-size: 13px; flex-shrink: 0; }
+  .person .who b { display: block; font-size: 14px; font-weight: 600; }
+  .person .who span { font-size: 12px; color: var(--gray-500); }
+  .person .who { line-height: 1.3; flex: 1; min-width: 0; }
+
+  /* Table */
+  .table { width: 100%; border-collapse: collapse; }
+  .table th, .table td { text-align: left; padding: 14px 22px; border-bottom: 1px solid var(--outline-soft); font-size: 14px; }
+  .table th { font-size: 12px; font-weight: 600; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.04em; padding-top: 10px; padding-bottom: 10px; background: var(--gray-50); }
+  .table tr:last-child td { border-bottom: 0; }
+  .table .name { display: flex; align-items: center; gap: 10px; }
+  .table .name .avatar { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 600; font-size: 11px; flex-shrink: 0; }
+  .table .name b { display: block; font-weight: 600; color: var(--gray-900); }
+  .table .name span { font-size: 12px; color: var(--gray-500); }
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 9999px; font-size: 12px; font-weight: 600; }
+  .badge .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .badge.s { background: var(--success-50); color: var(--success-700); }
+  .badge.w { background: var(--warning-50); color: var(--warning-700); }
+  .badge.e { background: var(--error-50); color: var(--error-700); }
+  .badge.n { background: var(--gray-100); color: var(--gray-700); }
+  .table .actions { display: flex; gap: 4px; justify-content: flex-end; }
+  .table .ic-btn { width: 28px; height: 28px; border-radius: 6px; background: transparent; border: 0; cursor: pointer; display: grid; place-items: center; color: var(--gray-500); }
+  .table .ic-btn:hover { background: var(--gray-100); color: var(--gray-900); }
+  .table .ic-btn img { width: 14px; height: 14px; }
+
+  .table-foot { display: flex; align-items: center; padding: 14px 22px; font-size: 13px; color: var(--gray-500); }
+  .table-foot .pager { margin-left: auto; display: flex; gap: 4px; align-items: center; }
+  .pager-btn { padding: 6px 10px; border: 1px solid var(--outline-soft); background: #fff; border-radius: 6px; font: 500 12px var(--font-body); color: var(--gray-700); cursor: pointer; }
+  .pager-btn.on { background: var(--suntel-50); color: var(--suntel-700); border-color: var(--suntel-200); font-weight: 600; }
+
+  .tag { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 6px; background: var(--gray-100); border: 1px solid var(--outline-soft); font-size: 12px; color: var(--gray-700); font-weight: 500; }
+
+  /* tasks */
+  .tasks { padding: 6px 0 12px; }
+  .task { display: flex; align-items: center; gap: 12px; padding: 10px 22px; }
+  .task .check { width: 18px; height: 18px; border-radius: 4px; border: 1.5px solid var(--outline-bold); flex-shrink: 0; display: grid; place-items: center; background: #fff; }
+  .task .check.on { background: var(--suntel-500); border-color: var(--suntel-500); }
+  .task .check.on::after { content: ''; width: 8px; height: 4px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg) translate(1px,-1px); }
+  .task .label { font-size: 14px; color: var(--gray-900); flex: 1; }
+  .task.done .label { color: var(--gray-400); text-decoration: line-through; }
+  .task .when { font-size: 12px; color: var(--gray-500); }
+
+  /* announcement */
+  .announce {
+    background: linear-gradient(135deg, #102C90 0%, #1B4CFA 100%);
+    color: #fff;
+    border-radius: 12px;
+    padding: 22px 24px;
+    display: flex; align-items: center; gap: 18px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-lg);
+  }
+  .announce .ico { width: 44px; height: 44px; border-radius: 10px; background: rgba(255,255,255,0.16); display: grid; place-items: center; flex-shrink: 0; }
+  .announce .ico img { width: 22px; height: 22px; filter: invert(1); }
+  .announce .body { flex: 1; }
+  .announce h4 { font-family: var(--font-display); font-weight: 700; font-size: 16px; margin: 0 0 2px; }
+  .announce p { font-size: 13px; opacity: 0.9; margin: 0; line-height: 1.5; }
+  .announce .pill { padding: 8px 14px; border-radius: 9999px; background: var(--bnow-500); color: #1A1A1A; font: 600 13px var(--font-body); cursor: pointer; flex-shrink: 0; }
+  .announce .pill:hover { background: #fff; }
+  .announce .close { background: transparent; border: 0; color: #fff; opacity: 0.6; cursor: pointer; padding: 4px; }
+  .announce .close:hover { opacity: 1; }
+  .announce .close img { width: 16px; height: 16px; filter: invert(1); }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ========== SIDEBAR ========== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">S</div>
+      <div class="brand-name">Suntel<small>HR · Admin</small></div>
+    </div>
+
+    <div class="nav-group">Workspace</div>
+    <div class="nav-item active"><img src="../../assets/icons/Home01.svg">Dashboard<span class="count">3</span></div>
+    <div class="nav-item"><img src="../../assets/icons/Users01.svg">People</div>
+    <div class="nav-item"><img src="../../assets/icons/Briefcase01.svg">Roles</div>
+    <div class="nav-item"><img src="../../assets/icons/Calendar.svg">Time off</div>
+    <div class="nav-item"><img src="../../assets/icons/PieChart01.svg">Reports</div>
+
+    <div class="nav-group">Products</div>
+    <div class="nav-item"><img src="../../assets/icons/Building01.svg">bNow<span class="count">12</span></div>
+    <div class="nav-item"><img src="../../assets/icons/Globe01.svg">BEasy</div>
+    <div class="nav-item"><img src="../../assets/icons/Folder.svg">bCoffee</div>
+
+    <div class="nav-group">System</div>
+    <div class="nav-item"><img src="../../assets/icons/Settings01.svg">Settings</div>
+    <div class="nav-item"><img src="../../assets/icons/HelpCircle.svg">Help &amp; support</div>
+
+    <div class="sidebar-footer">
+      <div class="me">
+        <div class="avatar"><img src="../../assets/avatar-sample.png" alt=""></div>
+        <div class="who"><b>Aria Soto</b><span>aria@suntel.io</span></div>
+        <img class="more" src="../../assets/icons/DotsHorizontal.svg" style="opacity:.6">
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========== MAIN ========== -->
+  <div class="main">
+
+    <header class="topbar">
+      <div class="crumbs">
+        Workspace <span class="sep">/</span> <b>Dashboard</b>
+      </div>
+
+      <div class="search">
+        <img src="../../assets/icons/SearchLg.svg">
+        <input placeholder="Search projects, people, tags…">
+        <kbd>⌘K</kbd>
+      </div>
+
+      <button class="icon-btn" title="Notifications"><img src="../../assets/icons/Bell01.svg"><span class="pip"></span></button>
+      <button class="icon-btn" title="Help"><img src="../../assets/icons/HelpCircle.svg"></button>
+    </header>
+
+    <main class="content">
+
+      <!-- announcement banner -->
+      <div class="announce">
+        <div class="ico"><img src="../../assets/icons/Zap.svg"></div>
+        <div class="body">
+          <h4>BEasy is now live for your workspace</h4>
+          <p>Connect your team's accounts to enable single sign-on across every Suntel product.</p>
+        </div>
+        <button class="pill">Connect</button>
+        <button class="close"><img src="../../assets/icons/XClose.svg"></button>
+      </div>
+
+      <!-- page head -->
+      <div class="page-head">
+        <div>
+          <h1>Good morning, Aria</h1>
+          <p>Here's what's happening across Suntel today.</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-secondary"><img src="../../assets/icons/Download01.svg">Export</button>
+          <button class="btn btn-primary"><img src="../../assets/icons/PlusCircle.svg">Add member</button>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="kpis">
+
+        <div class="kpi">
+          <div class="label"><img src="../../assets/icons/Users01.svg">Active members</div>
+          <div class="num">2,847</div>
+          <div class="delta up">
+            <span class="trend">↑ 12.4%</span>
+            <span style="color:var(--gray-500);font-weight:500">vs. last month</span>
+          </div>
+        </div>
+
+        <div class="kpi">
+          <div class="label"><img src="../../assets/icons/Briefcase01.svg">Open roles</div>
+          <div class="num">38</div>
+          <div class="delta up">
+            <span class="trend">↑ 6</span>
+            <span style="color:var(--gray-500);font-weight:500">this week</span>
+          </div>
+        </div>
+
+        <div class="kpi">
+          <div class="label"><img src="../../assets/icons/Calendar.svg">Time off pending</div>
+          <div class="num">14</div>
+          <div class="delta down">
+            <span class="trend">↓ 3</span>
+            <span style="color:var(--gray-500);font-weight:500">awaiting review</span>
+          </div>
+        </div>
+
+        <div class="kpi">
+          <div class="label"><img src="../../assets/icons/CheckCircle.svg">Onboarding rate</div>
+          <div class="num">92%</div>
+          <div class="delta up">
+            <span class="trend">↑ 4.1%</span>
+            <span style="color:var(--gray-500);font-weight:500">vs. last month</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Chart + people -->
+      <div class="row2">
+
+        <section class="card">
+          <div class="card-head">
+            <h3>Headcount over time</h3>
+            <div class="actions">
+              <div class="seg">
+                <button>1M</button>
+                <button class="on">3M</button>
+                <button>6M</button>
+                <button>1Y</button>
+              </div>
+            </div>
+          </div>
+          <div class="chart-body">
+            <svg class="chart-svg" viewBox="0 0 720 220" preserveAspectRatio="none">
+              <!-- gridlines -->
+              <g stroke="#E5E5E5" stroke-width="1">
+                <line x1="40" y1="20" x2="720" y2="20"/>
+                <line x1="40" y1="70" x2="720" y2="70"/>
+                <line x1="40" y1="120" x2="720" y2="120"/>
+                <line x1="40" y1="170" x2="720" y2="170"/>
+              </g>
+              <g font-family="Inter" font-size="10" fill="#A3A3A3">
+                <text x="0" y="24">3,000</text>
+                <text x="0" y="74">2,500</text>
+                <text x="0" y="124">2,000</text>
+                <text x="0" y="174">1,500</text>
+              </g>
+              <!-- area under suntel line -->
+              <defs>
+                <linearGradient id="g1" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0" stop-color="#E52B33" stop-opacity="0.18"/>
+                  <stop offset="1" stop-color="#E52B33" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M40,150 L120,140 L200,128 L280,118 L360,96 L440,82 L520,68 L600,54 L680,40 L680,200 L40,200 Z"
+                    fill="url(#g1)"/>
+              <!-- suntel line -->
+              <polyline points="40,150 120,140 200,128 280,118 360,96 440,82 520,68 600,54 680,40"
+                        fill="none" stroke="#E52B33" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- bnow line dashed -->
+              <polyline points="40,170 120,162 200,158 280,150 360,140 440,134 520,128 600,118 680,108"
+                        fill="none" stroke="#FDB514" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+              <!-- markers -->
+              <g fill="#fff" stroke="#E52B33" stroke-width="2">
+                <circle cx="360" cy="96" r="4"/>
+                <circle cx="680" cy="40" r="4"/>
+              </g>
+              <!-- x labels -->
+              <g font-family="Inter" font-size="11" fill="#737373" text-anchor="middle">
+                <text x="40" y="200">Sep</text>
+                <text x="120" y="200">Oct</text>
+                <text x="200" y="200">Nov</text>
+                <text x="280" y="200">Dec</text>
+                <text x="360" y="200">Jan</text>
+                <text x="440" y="200">Feb</text>
+                <text x="520" y="200">Mar</text>
+                <text x="600" y="200">Apr</text>
+                <text x="680" y="200">May</text>
+              </g>
+            </svg>
+          </div>
+          <div class="legend">
+            <span><span class="dot" style="background:#E52B33"></span>Suntel HQ — 2,847</span>
+            <span><span class="dot" style="background:#FDB514"></span>bNow — 412</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h3>Recent joiners</h3>
+            <div class="actions"><button class="btn btn-secondary" style="padding:6px 10px;font-size:12px">View all</button></div>
+          </div>
+          <div class="people">
+            <div class="person">
+              <div class="avatar" style="background:var(--suntel-500)">JD</div>
+              <div class="who"><b>Jules Dawson</b><span>Engineering · Joined 2 days ago</span></div>
+              <span class="badge s"><span class="dot"></span>Onboarded</span>
+            </div>
+            <div class="person">
+              <div class="avatar" style="background:var(--bnow-500);color:#1A1A1A">RP</div>
+              <div class="who"><b>Reza Pour</b><span>Design · Joined 4 days ago</span></div>
+              <span class="badge s"><span class="dot"></span>Onboarded</span>
+            </div>
+            <div class="person">
+              <div class="avatar" style="background:var(--info-500)">MK</div>
+              <div class="who"><b>Mei Kondo</b><span>People ops · Joined 1 week ago</span></div>
+              <span class="badge w"><span class="dot"></span>In review</span>
+            </div>
+            <div class="person">
+              <div class="avatar" style="background:var(--success-500)">AS</div>
+              <div class="who"><b>Ade Salem</b><span>Operations · Joined 1 week ago</span></div>
+              <span class="badge s"><span class="dot"></span>Onboarded</span>
+            </div>
+            <div class="person">
+              <div class="avatar" style="background:#404040">DT</div>
+              <div class="who"><b>Dani Tran</b><span>Marketing · Joined 2 weeks ago</span></div>
+              <span class="badge n"><span class="dot"></span>Draft</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Table + tasks -->
+      <div class="row2">
+
+        <section class="card">
+          <div class="card-head">
+            <h3>Open roles</h3>
+            <div class="actions">
+              <button class="btn btn-secondary" style="padding:6px 10px;font-size:12px"><img src="../../assets/icons/FilterFunnel01.svg" style="filter:none;opacity:.7">Filter</button>
+              <button class="btn btn-bnow" style="padding:6px 12px;font-size:12px"><img src="../../assets/icons/PlusCircle.svg">New role</button>
+            </div>
+          </div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>Department</th>
+                <th>Status</th>
+                <th>Applicants</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="name">
+                    <div class="avatar" style="background:var(--suntel-500)">SE</div>
+                    <div><b>Senior product engineer</b><span>Remote · Full-time</span></div>
+                  </div>
+                </td>
+                <td><span class="tag">Engineering</span></td>
+                <td><span class="badge s"><span class="dot"></span>Open</span></td>
+                <td><b style="font-weight:600">42</b> <span style="color:var(--gray-500);font-size:12px">candidates</span></td>
+                <td>
+                  <div class="actions">
+                    <button class="ic-btn"><img src="../../assets/icons/Eye.svg"></button>
+                    <button class="ic-btn"><img src="../../assets/icons/Edit01.svg"></button>
+                    <button class="ic-btn"><img src="../../assets/icons/DotsHorizontal.svg"></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="name">
+                    <div class="avatar" style="background:var(--bnow-500);color:#1A1A1A">DD</div>
+                    <div><b>Design director</b><span>Hybrid · Lisbon</span></div>
+                  </div>
+                </td>
+                <td><span class="tag">Design</span></td>
+                <td><span class="badge w"><span class="dot"></span>Pending</span></td>
+                <td><b style="font-weight:600">18</b> <span style="color:var(--gray-500);font-size:12px">candidates</span></td>
+                <td>
+                  <div class="actions">
+                    <button class="ic-btn"><img src="../../assets/icons/Eye.svg"></button>
+                    <button class="ic-btn"><img src="../../assets/icons/Edit01.svg"></button>
+                    <button class="ic-btn"><img src="../../assets/icons/DotsHorizontal.svg"></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="name">
+                    <div class="avatar" style="background:var(--info-500)">PM</div>
+                    <div><b>Product manager · bNow</b><span>Remote · Full-time</span></div>
+                  </div>
+                </td>
+                <td><span class="tag">Product</span></td>
+                <td><span class="badge s"><span class="dot"></span>Open</span></td>
+                <td><b style="font-weight:600">29</b> <span style="color:var(--gray-500);font-size:12px">candidates</span></td>
+                <td>
+                  <div class="actions">
+                    <button class="ic-btn"><img src="../../assets/icons/Eye.svg"></button>
+                    <button class="ic-btn"><img src="../../assets/icons/Edit01.svg"></button>
+                    <button class="ic-btn"><img src="../../assets/icons/DotsHorizontal.svg"></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="name">
+                    <div class="avatar" style="background:var(--success-500)">CO</div>
+                    <div><b>Customer operations lead</b><span>On-site · Madrid</span></div>
+                  </div>
+                </td>
+                <td><span class="tag">Operations</span></td>
+                <td><span class="badge e"><span class="dot"></span>On hold</span></td>
+                <td><b style="font-weight:600">7</b> <span style="color:var(--gray-500);font-size:12px">candidates</span></td>
+                <td>
+                  <div class="actions">
+                    <button class="ic-btn"><img src="../../assets/icons/Eye.svg"></button>
+                    <button class="ic-btn"><img src="../../assets/icons/Edit01.svg"></button>
+                    <button class="ic-btn"><img src="../../assets/icons/DotsHorizontal.svg"></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="name">
+                    <div class="avatar" style="background:#404040">PE</div>
+                    <div><b>People partner</b><span>Hybrid · Remote</span></div>
+                  </div>
+                </td>
+                <td><span class="tag">People ops</span></td>
+                <td><span class="badge n"><span class="dot"></span>Draft</span></td>
+                <td><b style="font-weight:600">—</b></td>
+                <td>
+                  <div class="actions">
+                    <button class="ic-btn"><img src="../../assets/icons/Eye.svg"></button>
+                    <button class="ic-btn"><img src="../../assets/icons/Edit01.svg"></button>
+                    <button class="ic-btn"><img src="../../assets/icons/DotsHorizontal.svg"></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="table-foot">
+            Showing 5 of 38 roles
+            <div class="pager">
+              <button class="pager-btn">‹</button>
+              <button class="pager-btn on">1</button>
+              <button class="pager-btn">2</button>
+              <button class="pager-btn">3</button>
+              <button class="pager-btn">…</button>
+              <button class="pager-btn">8</button>
+              <button class="pager-btn">›</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h3>Today's checklist</h3>
+            <div class="actions"><span class="badge n">3 of 5</span></div>
+          </div>
+          <div class="tasks">
+            <div class="task done">
+              <div class="check on"></div>
+              <div class="label">Approve Mei's onboarding plan</div>
+              <div class="when">9:00 AM</div>
+            </div>
+            <div class="task done">
+              <div class="check on"></div>
+              <div class="label">Review weekly headcount report</div>
+              <div class="when">10:30 AM</div>
+            </div>
+            <div class="task done">
+              <div class="check on"></div>
+              <div class="label">Sync with bNow product team</div>
+              <div class="when">11:15 AM</div>
+            </div>
+            <div class="task">
+              <div class="check"></div>
+              <div class="label">Send invite to senior engineer candidates</div>
+              <div class="when">2:00 PM</div>
+            </div>
+            <div class="task">
+              <div class="check"></div>
+              <div class="label">Publish Q3 hiring update to all-hands</div>
+              <div class="when">4:30 PM</div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

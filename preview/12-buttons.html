@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buttons</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { padding: 28px; font-family: var(--font-body); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; }
+  .col h4 { font-family: var(--font-display); font-weight: 700; font-size: 13px; margin: 0 0 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--fg-dim); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+  /* Base */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-body); font-weight: 600; font-size: 14px; line-height: 20px;
+    padding: 10px 16px; border-radius: 8px; border: 1px solid transparent;
+    cursor: pointer; transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast), border-color var(--dur-fast);
+    white-space: nowrap;
+  }
+  .btn .ic { width: 16px; height: 16px; flex-shrink: 0; }
+  /* Sizes */
+  .btn-sm { padding: 8px 12px; font-size: 13px; line-height: 18px; }
+  .btn-md { padding: 10px 16px; font-size: 14px; }
+  .btn-lg { padding: 12px 20px; font-size: 15px; }
+  .btn-xl { padding: 14px 22px; font-size: 16px; border-radius: 10px; }
+
+  /* Suntel primary */
+  .btn-primary { background: var(--suntel-500); color: #fff; }
+  .btn-primary:hover { background: var(--suntel-600); }
+  .btn-primary:focus-visible { outline: none; box-shadow: var(--shadow-focus-suntel); }
+  .btn-primary[disabled] { background: var(--bnow-200); color: var(--gray-400); cursor: not-allowed; opacity: 0.7; }
+
+  /* bNow primary */
+  .btn-bnow { background: var(--bnow-500); color: #1A1A1A; }
+  .btn-bnow:hover { background: var(--bnow-600); color: #fff; }
+
+  /* Secondary (light fill, dark text) */
+  .btn-secondary { background: var(--gray-100); color: var(--gray-900); border-color: var(--outline-soft); }
+  .btn-secondary:hover { background: var(--gray-200); }
+
+  /* Outline */
+  .btn-outline { background: #fff; color: var(--gray-900); border-color: var(--outline-bold); }
+  .btn-outline:hover { background: var(--gray-50); border-color: var(--gray-900); }
+
+  /* Ghost */
+  .btn-ghost { background: transparent; color: var(--gray-700); }
+  .btn-ghost:hover { background: var(--gray-100); color: var(--gray-900); }
+
+  /* Destructive */
+  .btn-destructive { background: var(--error-500); color: #fff; }
+  .btn-destructive:hover { background: var(--error-600); }
+
+  /* Link */
+  .btn-link { background: transparent; color: var(--suntel-500); padding-left: 0; padding-right: 0; }
+  .btn-link:hover { color: var(--suntel-700); text-decoration: underline; }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="col">
+      <h4>Suntel primary · sizes</h4>
+      <div class="row">
+        <button class="btn btn-primary btn-sm">Save</button>
+        <button class="btn btn-primary btn-md">Save changes</button>
+        <button class="btn btn-primary btn-lg">Save changes</button>
+        <button class="btn btn-primary btn-xl">Continue</button>
+      </div>
+      <div class="row">
+        <button class="btn btn-primary btn-md">Default</button>
+        <button class="btn btn-primary btn-md" style="background:var(--suntel-600)">Hover</button>
+        <button class="btn btn-primary btn-md" style="background:var(--suntel-700)">Pressed</button>
+        <button class="btn btn-primary btn-md" disabled>Disabled</button>
+      </div>
+    </div>
+
+    <div class="col">
+      <h4>bNow primary</h4>
+      <div class="row">
+        <button class="btn btn-bnow btn-md">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.667"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+          Add member
+        </button>
+        <button class="btn btn-bnow btn-md">Send invite</button>
+        <button class="btn btn-bnow btn-md" style="background:var(--bnow-600);color:#fff">Hover</button>
+      </div>
+    </div>
+
+    <div class="col">
+      <h4>Secondary · outline · ghost</h4>
+      <div class="row">
+        <button class="btn btn-secondary btn-md">Cancel</button>
+        <button class="btn btn-outline btn-md">Filter</button>
+        <button class="btn btn-ghost btn-md">View all</button>
+      </div>
+    </div>
+
+    <div class="col">
+      <h4>Destructive · link</h4>
+      <div class="row">
+        <button class="btn btn-destructive btn-md">Delete</button>
+        <button class="btn btn-link">Learn more →</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

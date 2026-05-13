@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Badges &amp; tags</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { padding: 28px; font-family: var(--font-body); }
+  h4 { font-family: var(--font-display); font-weight: 700; font-size: 13px; margin: 0 0 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--fg-dim); }
+  .section + .section { margin-top: 24px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 9999px; font-size: 12px; font-weight: 600; line-height: 18px; }
+  .badge .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  .badge-success { background: var(--success-50); color: var(--success-700); }
+  .badge-warning { background: var(--warning-50); color: var(--warning-700); }
+  .badge-error { background: var(--error-50); color: var(--error-700); }
+  .badge-info { background: var(--info-50); color: var(--info-700); }
+  .badge-neutral { background: var(--gray-100); color: var(--gray-700); }
+  .badge-suntel { background: var(--suntel-50); color: var(--suntel-700); }
+
+  .badge-solid { color: #fff; }
+  .badge-solid.s { background: var(--success-500); }
+  .badge-solid.w { background: var(--warning-500); color: #593F07; }
+  .badge-solid.e { background: var(--error-500); }
+  .badge-solid.i { background: var(--info-500); }
+
+  .tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px; background: #F5F5F5; border: 1px solid #E5E5E5; font-size: 13px; color: var(--gray-700); font-weight: 500; }
+  .tag .x { width: 12px; height: 12px; opacity: 0.5; }
+  .tag .x:hover { opacity: 1; }
+</style>
+</head>
+<body>
+  <div class="section">
+    <h4>Status badges (subtle)</h4>
+    <div class="row">
+      <span class="badge badge-success"><span class="dot"></span>Active</span>
+      <span class="badge badge-warning"><span class="dot"></span>Pending</span>
+      <span class="badge badge-error"><span class="dot"></span>Failed</span>
+      <span class="badge badge-info"><span class="dot"></span>In review</span>
+      <span class="badge badge-neutral"><span class="dot"></span>Draft</span>
+      <span class="badge badge-suntel"><span class="dot"></span>Featured</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <h4>Status badges (solid)</h4>
+    <div class="row">
+      <span class="badge badge-solid s">Live</span>
+      <span class="badge badge-solid w">Warning</span>
+      <span class="badge badge-solid e">Error</span>
+      <span class="badge badge-solid i">New</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <h4>Tags / chips</h4>
+    <div class="row">
+      <span class="tag">Engineering<svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/></svg></span>
+      <span class="tag">Design<svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/></svg></span>
+      <span class="tag">People ops<svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/></svg></span>
+      <span class="tag">+ 4 more</span>
+    </div>
+  </div>
+</body>
+</html>

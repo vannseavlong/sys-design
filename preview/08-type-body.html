@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Body type</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { padding: 28px 32px; }
+  .row { display: grid; grid-template-columns: 144px 1fr; gap: 24px; padding: 12px 0; border-bottom: 1px solid var(--outline-soft); align-items: baseline; }
+  .row:last-child { border-bottom: 0; }
+  .meta { font-family: var(--font-body); font-size: 11px; color: var(--fg-dim); line-height: 1.4; }
+  .meta b { color: var(--fg-default); font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="meta"><b>Body lg 18</b><br/>Inter Regular</div>
+    <p style="font-size:18px;line-height:26px;margin:0">Colors help guide users through the experience with clarity and ease. Each shade has a purpose.</p>
+  </div>
+  <div class="row">
+    <div class="meta"><b>Body 16</b><br/>Inter Regular</div>
+    <p style="font-size:16px;line-height:24px;margin:0">Used to indicate successful actions, confirmations, and positive system states.</p>
+  </div>
+  <div class="row">
+    <div class="meta"><b>Body sm 14</b><br/>Inter Medium — UI default</div>
+    <p style="font-size:14px;line-height:20px;font-weight:500;margin:0;color:var(--fg-default)">Add member · Send invite · Continue · Save changes</p>
+  </div>
+  <div class="row">
+    <div class="meta"><b>Caption 12</b><br/>Inter Regular</div>
+    <p style="font-size:12px;line-height:16px;color:var(--fg-dim);margin:0">Helper text appears below the field.</p>
+  </div>
+</body>
+</html>

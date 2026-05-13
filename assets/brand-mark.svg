@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1516 853" width="1516" height="853" role="img" aria-label="Suntel — Design System">
+  
+  <rect width="1516" height="853" fill="#1F1F20"></rect>
+
+  
+  <g font-family="Mona Sans, Inter, -apple-system, sans-serif" fill="#FFFFFF">
+    <text x="111" y="338" font-size="128" font-weight="900" letter-spacing="-3">DESIGN</text>
+    <text x="111" y="466" font-size="128" font-weight="900" letter-spacing="-3">SYSTEM</text>
+    <line x1="111" y1="589" x2="539" y2="589" stroke="#FFFFFF" stroke-width="2"></line>
+    <text x="111" y="640" font-size="32" font-weight="400">by Suntel</text>
+  </g>
+
+  
+  <g>
+    
+    <polygon points="0,0 230,0 115,-202" fill="#FDB514" transform="translate(862, 850) rotate(-28) translate(-115, 0)"></polygon>
+    
+    <rect x="0" y="0" width="197" height="197" fill="#1964AD" transform="translate(1095, 622) rotate(17)"></rect>
+    
+    <circle cx="100" cy="100" r="108" fill="#D4382C" transform="translate(1310, 500)"></circle>
+  </g>
+</svg>

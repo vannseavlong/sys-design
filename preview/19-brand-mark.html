@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brand mark</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { padding: 0; }
+  .stage { background: #1A1A1A; padding: 56px 64px; display: flex; align-items: center; gap: 56px; min-height: 360px; position: relative; overflow: hidden; }
+  .word {
+    font-family: var(--font-display);
+    font-weight: 900;
+    color: #fff;
+    line-height: 0.92;
+    letter-spacing: -0.025em;
+    font-size: 96px;
+  }
+  .word .small { display: block; font-size: 24px; font-weight: 500; letter-spacing: 0; color: #FFFFFF; opacity: 0.85; margin-top: 16px; line-height: 1.2; }
+  .shapes { position: relative; width: 280px; height: 280px; flex-shrink: 0; }
+  .shape { position: absolute; }
+  .triangle {
+    width: 0; height: 0;
+    border-left: 80px solid transparent;
+    border-right: 80px solid transparent;
+    border-bottom: 138px solid var(--bnow-500);
+    top: 12px; left: 0;
+    transform: rotate(-12deg);
+    filter: drop-shadow(0 12px 24px rgba(253,181,20,0.25));
+  }
+  .square {
+    width: 130px; height: 130px;
+    background: var(--info-500);
+    bottom: 14px; left: 70px;
+    transform: rotate(8deg);
+    filter: drop-shadow(0 12px 24px rgba(27,76,250,0.25));
+  }
+  .circle {
+    width: 130px; height: 130px;
+    background: var(--suntel-500);
+    border-radius: 50%;
+    top: 60px; right: 0;
+    filter: drop-shadow(0 12px 24px rgba(229,43,51,0.3));
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="word">
+      DESIGN<br/>SYSTEM.<br/>
+      <span class="small">by <span style="font-weight:900">Suntel</span></span>
+    </div>
+    <div class="shapes">
+      <div class="shape triangle"></div>
+      <div class="shape square"></div>
+      <div class="shape circle"></div>
+    </div>
+  </div>
+</body>
+</html>

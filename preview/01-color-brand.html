@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brand colors</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { padding: 24px; }
+  .row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .swatch {
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.08);
+    box-shadow: var(--shadow-sm);
+    background: #fff;
+  }
+  .swatch .sw {
+    height: 88px;
+    display: flex;
+    align-items: flex-end;
+    padding: 12px 14px;
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+  }
+  .swatch .meta {
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: var(--fg-dim);
+  }
+  .swatch .meta b { color: var(--fg-default); font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="swatch">
+      <div class="sw" style="background:#E52B33">Suntel</div>
+      <div class="meta"><b>suntel-500</b><span>#E52B33</span></div>
+    </div>
+    <div class="swatch">
+      <div class="sw" style="background:#FDB514; color:#1A1A1A">bNow</div>
+      <div class="meta"><b>bnow-500</b><span>#FDB514</span></div>
+    </div>
+    <div class="swatch">
+      <div class="sw" style="background:linear-gradient(135deg,#102C90 0%,#1B4CFA 100%)">BEasy</div>
+      <div class="meta"><b>beasy-grad</b><span>#102C90 → #1B4CFA</span></div>
+    </div>
+    <div class="swatch">
+      <div class="sw" style="background:linear-gradient(135deg,#800020 0%,#CA1C48 100%)">bCoffee</div>
+      <div class="meta"><b>bcoffee-grad</b><span>#800020 → #CA1C48</span></div>
+    </div>
+  </div>
+</body>
+</html>

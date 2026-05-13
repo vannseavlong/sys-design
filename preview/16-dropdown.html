@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dropdown</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { padding: 28px; font-family: var(--font-body); display: flex; gap: 32px; align-items: flex-start; }
+  .col { flex: 1; }
+  .label { font-size: 13px; font-weight: 500; margin-bottom: 6px; color: var(--gray-900); }
+  .trigger { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border: 1px solid var(--outline-bold); border-radius: 8px; background: #fff; font-size: 14px; font-weight: 500; color: var(--gray-900); cursor: pointer; min-width: 220px; }
+  .trigger.open { border-color: var(--suntel-500); box-shadow: var(--shadow-focus-suntel); }
+  .trigger .placeholder { color: var(--gray-400); font-weight: 400; }
+  .trigger .chev { margin-left: auto; width: 16px; height: 16px; color: var(--gray-500); }
+
+  .menu { width: 240px; background: #fff; border: 1px solid var(--outline-soft); border-radius: 10px; box-shadow: var(--shadow-lg); padding: 6px; margin-top: 6px; }
+  .menu .item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 6px; font-size: 14px; color: var(--gray-900); cursor: pointer; }
+  .menu .item:hover { background: var(--gray-100); }
+  .menu .item.selected { background: var(--suntel-50); color: var(--suntel-700); font-weight: 600; }
+  .menu .item .check { margin-left: auto; width: 14px; height: 14px; }
+  .menu .sep { height: 1px; background: var(--outline-soft); margin: 6px 0; }
+  .menu .group-label { font-size: 11px; font-weight: 600; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.04em; padding: 6px 10px 4px; }
+</style>
+</head>
+<body>
+  <div class="col">
+    <div class="label">Closed</div>
+    <button class="trigger">
+      <span class="placeholder">Please select tags</span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <div class="col">
+    <div class="label">Open</div>
+    <button class="trigger open">
+      Engineering
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transform:rotate(180deg)"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="menu">
+      <div class="group-label">Departments</div>
+      <div class="item selected">
+        Engineering
+        <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="item">Design</div>
+      <div class="item">People ops</div>
+      <div class="item">Operations</div>
+      <div class="sep"></div>
+      <div class="item" style="color:var(--gray-500)">Manage tags…</div>
+    </div>
+  </div>
+</body>
+</html>

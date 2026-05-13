@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Avatars</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { padding: 28px; font-family: var(--font-body); }
+  h4 { font-family: var(--font-display); font-weight: 700; font-size: 13px; margin: 0 0 14px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--fg-dim); }
+  .row { display: flex; gap: 16px; align-items: center; margin-bottom: 24px; }
+  .avatar { border-radius: 50%; background: var(--suntel-500); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0; position: relative; overflow: hidden; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .a-xs { width: 24px; height: 24px; font-size: 10px; }
+  .a-sm { width: 32px; height: 32px; font-size: 12px; }
+  .a-md { width: 40px; height: 40px; font-size: 14px; }
+  .a-lg { width: 48px; height: 48px; font-size: 16px; }
+  .a-xl { width: 64px; height: 64px; font-size: 20px; }
+  .a-2xl { width: 80px; height: 80px; font-size: 24px; }
+
+  .a-suntel { background: var(--suntel-500); }
+  .a-bnow { background: var(--bnow-500); color: #1A1A1A; }
+  .a-info { background: var(--info-500); }
+  .a-success { background: var(--success-500); }
+  .a-gray { background: var(--gray-200); color: var(--gray-700); }
+
+  .stack { display: flex; }
+  .stack .avatar { border: 2px solid #fff; }
+  .stack .avatar + .avatar { margin-left: -8px; }
+
+  .indicator { position: absolute; bottom: 0; right: 0; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; background: var(--success-500); }
+</style>
+</head>
+<body>
+  <h4>Sizes</h4>
+  <div class="row">
+    <div class="avatar a-xs a-suntel">SR</div>
+    <div class="avatar a-sm a-bnow">BN</div>
+    <div class="avatar a-md a-info">JD</div>
+    <div class="avatar a-lg a-success">MK</div>
+    <div class="avatar a-xl a-gray">+9</div>
+    <div class="avatar a-2xl"><img src="../assets/avatar-sample.png" alt=""></div>
+  </div>
+
+  <h4>With status indicator</h4>
+  <div class="row">
+    <div class="avatar a-lg a-suntel">AS<span class="indicator"></span></div>
+    <div class="avatar a-lg a-info">RP<span class="indicator" style="background:var(--warning-500)"></span></div>
+    <div class="avatar a-lg a-gray">DT<span class="indicator" style="background:var(--gray-400)"></span></div>
+  </div>
+
+  <h4>Stacked group</h4>
+  <div class="row">
+    <div class="stack">
+      <div class="avatar a-md a-suntel">AS</div>
+      <div class="avatar a-md a-bnow">BN</div>
+      <div class="avatar a-md a-info">RP</div>
+      <div class="avatar a-md a-success">MK</div>
+      <div class="avatar a-md a-gray">+8</div>
+    </div>
+  </div>
+</body>
+</html>

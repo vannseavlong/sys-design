@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Status colors</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { padding: 24px; font-family: var(--font-body); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .col { display: flex; flex-direction: column; gap: 4px; }
+  .col h4 { font-family: var(--font-display); font-weight: 700; font-size: 13px; margin: 0 0 6px; color: var(--fg-default); letter-spacing: 0.01em; }
+  .col .row { height: 28px; display: flex; align-items: center; padding: 0 10px; border-radius: 6px; font-size: 11px; font-weight: 600; }
+  .col .row span { margin-left: auto; opacity: 0.85; font-weight: 500; }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="col">
+      <h4>Success</h4>
+      <div class="row" style="background:#ECFDF3;color:#024427">100<span>D1FADF</span></div>
+      <div class="row" style="background:#15A567;color:#fff">500<span>15A567</span></div>
+      <div class="row" style="background:#027A48;color:#fff">700<span>027A48</span></div>
+    </div>
+    <div class="col">
+      <h4>Warning</h4>
+      <div class="row" style="background:#FFFAEB;color:#593F07">100<span>FEF0C7</span></div>
+      <div class="row" style="background:#FDB514;color:#593F07">500<span>FDB514</span></div>
+      <div class="row" style="background:#986D0C;color:#fff">700<span>986D0C</span></div>
+    </div>
+    <div class="col">
+      <h4>Error</h4>
+      <div class="row" style="background:#FEF1F1;color:#500F12">100<span>FBDFE0</span></div>
+      <div class="row" style="background:#E52B33;color:#fff">500<span>E52B33</span></div>
+      <div class="row" style="background:#B72229;color:#fff">700<span>B72229</span></div>
+    </div>
+    <div class="col">
+      <h4>Info</h4>
+      <div class="row" style="background:#EFF4FF;color:#091B58">100<span>D1E0FF</span></div>
+      <div class="row" style="background:#1B4CFA;color:#fff">500<span>1B4CFA</span></div>
+      <div class="row" style="background:#112F99;color:#fff">700<span>112F99</span></div>
+    </div>
+  </div>
+</body>
+</html>

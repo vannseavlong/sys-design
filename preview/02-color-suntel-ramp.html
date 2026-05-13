@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Suntel ramp</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { padding: 24px; }
+  .ramp { display: grid; grid-template-columns: repeat(11, 1fr); gap: 0; border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
+  .ramp .step { aspect-ratio: 1 / 1.4; padding: 8px 6px 6px; display: flex; flex-direction: column; justify-content: space-between; font-family: var(--font-body); font-size: 10px; line-height: 1.3; }
+  .ramp .step b { font-weight: 600; font-size: 11px; }
+  .ramp .step span { letter-spacing: 0.02em; }
+</style>
+</head>
+<body>
+  <div class="ramp">
+    <div class="step" style="background:#FEF1F1;color:#891A1F"><b>50</b><span>FEF1F1</span></div>
+    <div class="step" style="background:#FBDFE0;color:#891A1F"><b>100</b><span>FBDFE0</span></div>
+    <div class="step" style="background:#F7BDC0;color:#891A1F"><b>200</b><span>F7BDC0</span></div>
+    <div class="step" style="background:#F09298;color:#500F12"><b>300</b><span>F09298</span></div>
+    <div class="step" style="background:#EC5A62;color:#fff"><b>400</b><span>EC5A62</span></div>
+    <div class="step" style="background:#E52B33;color:#fff"><b>500</b><span>E52B33</span></div>
+    <div class="step" style="background:#CE272E;color:#fff"><b>600</b><span>CE272E</span></div>
+    <div class="step" style="background:#B72229;color:#fff"><b>700</b><span>B72229</span></div>
+    <div class="step" style="background:#AC2026;color:#fff"><b>800</b><span>AC2026</span></div>
+    <div class="step" style="background:#891A1F;color:#fff"><b>900</b><span>891A1F</span></div>
+    <div class="step" style="background:#500F12;color:#fff"><b>950</b><span>500F12</span></div>
+  </div>
+</body>
+</html>

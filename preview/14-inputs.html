@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Inputs</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { padding: 28px; font-family: var(--font-body); display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .label { font-size: 13px; font-weight: 500; color: var(--gray-900); }
+  .label .req { color: var(--suntel-500); margin-left: 2px; }
+  .help { font-size: 12px; color: var(--gray-500); line-height: 16px; }
+  .err { font-size: 12px; color: var(--error-600); line-height: 16px; }
+  .input {
+    height: 40px; padding: 0 12px;
+    border: 1px solid var(--outline-bold);
+    border-radius: 8px;
+    background: #fff;
+    font: 500 14px var(--font-body);
+    color: var(--gray-900);
+    transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+  }
+  .input::placeholder { color: var(--gray-400); font-weight: 400; }
+  .input:hover { border-color: var(--gray-900); }
+  .input:focus { outline: none; border-color: var(--suntel-500); box-shadow: var(--shadow-focus-suntel); }
+  .input.error { border-color: var(--error-500); }
+  .input.error:focus { box-shadow: 0 0 0 4px rgba(229,43,51,0.16); }
+  .input.disabled { background: var(--gray-100); color: var(--gray-400); border-color: var(--outline-soft); cursor: not-allowed; }
+
+  .input-wrap { position: relative; display: flex; align-items: center; }
+  .input-wrap .ic { position: absolute; left: 12px; width: 16px; height: 16px; color: var(--gray-500); pointer-events: none; }
+  .input-wrap .input { padding-left: 36px; flex: 1; }
+</style>
+</head>
+<body>
+  <div class="field">
+    <label class="label">Label name<span class="req">*</span></label>
+    <input class="input" placeholder="Enter your name">
+    <div class="help">Helper text appears below the field</div>
+  </div>
+
+  <div class="field">
+    <label class="label">Filled state</label>
+    <input class="input" value="I love my dog!">
+  </div>
+
+  <div class="field">
+    <label class="label">Focused</label>
+    <input class="input" value="Suntel HQ" style="border-color:var(--suntel-500);box-shadow:var(--shadow-focus-suntel)">
+  </div>
+
+  <div class="field">
+    <label class="label">With leading icon</label>
+    <div class="input-wrap">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.667"><circle cx="11" cy="11" r="7" stroke-linecap="round"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>
+      <input class="input" placeholder="Search projects, people…">
+    </div>
+  </div>
+
+  <div class="field">
+    <label class="label">Error state</label>
+    <input class="input error" value="not-an-email">
+    <div class="err">Please enter a valid email address.</div>
+  </div>
+
+  <div class="field">
+    <label class="label">Disabled</label>
+    <input class="input disabled" value="suntel-employee@suntel.io" disabled>
+  </div>
+</body>
+</html>
